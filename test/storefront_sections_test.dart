@@ -114,6 +114,8 @@ void main() {
     await tester.tap(find.text('Instagram @use_lumenn'));
     tester.state<ScaffoldState>(find.byType(Scaffold)).openEndDrawer();
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('@use_lumenn'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('@use_lumenn'));
     expect(chosen, ['instagram', 'instagram']);
   });
