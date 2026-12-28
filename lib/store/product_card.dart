@@ -433,3 +433,107 @@ class InfoCard extends StatelessWidget {
     ),
   );
 }
+
+/// Atalhos para as duas frentes da loja: Feminino e Masculino.
+class CategoryTiles extends StatelessWidget {
+  const CategoryTiles({super.key, required this.onCategory});
+
+  /// Recebe parte do nome da categoria ("femin" ou "masculin").
+  final ValueChanged<String> onCategory;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final tiles = [
+        _CategoryTile(
+          title: 'Feminino',
+          subtitle: 'Blusas, corsets, vestidos e mais',
+          background: const Color(0xFFF3EEE7),
+          foreground: Lumen.ink,
+          onTap: () => onCategory('femin'),
+        ),
+        _CategoryTile(
+          title: 'Masculino',
+          subtitle: 'Camisas, camisetas e bermudas',
+          background: const Color(0xFF2B2620),
+          foreground: Colors.white,
+          onTap: () => onCategory('masculin'),
+        ),
+      ];
+      if (box.maxWidth < 520) {
+        return Column(
+          children: [tiles[0], const SizedBox(height: 12), tiles[1]],
+        );
+      }
+      return Row(
+        children: [
+          Expanded(child: tiles[0]),
+          const SizedBox(width: 16),
+          Expanded(child: tiles[1]),
+        ],
+      );
+    },
+  );
+}
+
+class _CategoryTile extends StatelessWidget {
+  const _CategoryTile({
+    required this.title,
+    required this.subtitle,
+    required this.background,
+    required this.foreground,
+    required this.onTap,
+  });
+  final String title, subtitle;
+  final Color background, foreground;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    label: 'Ver $title',
+    excludeSemantics: true,
+    child: Material(
+      color: background,
+      borderRadius: Lumen.radius,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(22, 22, 18, 22),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'COMPRAR',
+                      style: Lumen.label.copyWith(
+                        color: foreground.withValues(alpha: .7),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      title,
+                      style: Lumen.displayStyle(32, color: foreground),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      subtitle,
+                      style: TextStyle(
+                        color: foreground.withValues(alpha: .75),
+                        fontSize: 13,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.arrow_forward, color: foreground),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+}

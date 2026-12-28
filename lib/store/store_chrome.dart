@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../lumen_theme.dart';
 import '../main.dart' show LumenWordmark;
+import 'external_link.dart' show instagramHandle;
 
 /// Barra do topo: marca à esquerda, sacola e menu à direita.
 class StoreTopBar extends StatelessWidget implements PreferredSizeWidget {
@@ -129,6 +130,16 @@ class StoreMenu extends StatelessWidget {
               title: Text(label, style: const TextStyle(color: Lumen.muted)),
               onTap: () => onSelect(key),
             ),
+          const Divider(),
+          ListTile(
+            leading: const Icon(Icons.camera_alt_outlined, color: Lumen.ink),
+            title: const Text(
+              'Instagram',
+              style: TextStyle(fontWeight: FontWeight.w600),
+            ),
+            subtitle: const Text(instagramHandle),
+            onTap: () => onSelect('instagram'),
+          ),
         ],
       ),
     ),
@@ -276,8 +287,13 @@ class StoreFooter extends StatelessWidget {
         const LumenWordmark(color: Colors.white),
         const SizedBox(height: 14),
         const Text(
-          'Moda feminina e beleza escolhidas com elegância, leveza e cuidado para você.',
+          'Moda feminina e masculina: peças que unem estilo, elegância e autenticidade.',
           style: TextStyle(color: Color(0xA6FFFFFF), fontSize: 14, height: 1.6),
+        ),
+        const SizedBox(height: 6),
+        const Text(
+          'Loja online · Serra Talhada - PE',
+          style: TextStyle(color: Color(0x80FFFFFF), fontSize: 13),
         ),
         const SizedBox(height: 28),
         Wrap(
@@ -308,6 +324,11 @@ class StoreFooter extends StatelessWidget {
                 ('privacy', 'Privacidade'),
                 ('terms', 'Termos e condições'),
               ],
+              onSelect: onSelect,
+            ),
+            _FooterColumn(
+              title: 'Siga a Lumen',
+              links: const [('instagram', 'Instagram $instagramHandle')],
               onSelect: onSelect,
             ),
             const Column(

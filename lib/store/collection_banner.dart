@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../lumen_theme.dart';
 
-/// Banner principal da home: três chamadas que a cliente passa de lado,
+/// Banner principal da home: quatro chamadas que a cliente passa de lado,
 /// com indicadores clicáveis. Sem troca automática (não distrai quem está lendo).
 class HeroCarousel extends StatefulWidget {
-  const HeroCarousel({super.key, required this.onShop});
+  const HeroCarousel({super.key, required this.onShop, this.onCategory});
   final VoidCallback onShop;
+
+  /// Abre a Loja filtrada por categoria (ex.: a coleção masculina).
+  final ValueChanged<String>? onCategory;
 
   @override
   State<HeroCarousel> createState() => _HeroCarouselState();
@@ -41,6 +44,18 @@ class _HeroCarouselState extends State<HeroCarousel> {
           band: 'PEÇAS ESCOLHIDAS PARA ILUMINAR O SEU DIA',
           action: 'VER A COLEÇÃO',
           onAction: widget.onShop,
+        ),
+        _Slide(
+          wide: wide,
+          background: const Color(0xFF2B2620),
+          dark: true,
+          label: 'Lançamento',
+          title: 'Coleção\nmasculina.',
+          band: 'CAMISAS, CAMISETAS E BERMUDAS',
+          action: 'VER MASCULINO',
+          onAction: () => widget.onCategory == null
+              ? widget.onShop()
+              : widget.onCategory!('masculin'),
         ),
         _Slide(
           wide: wide,
