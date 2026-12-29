@@ -21,14 +21,14 @@ class StoreTopBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-    color: const Color(0xF2FFFFFF),
+    color: Lumen.night,
     elevation: 0,
     child: SafeArea(
       bottom: false,
       child: Container(
         height: 76,
         decoration: const BoxDecoration(
-          border: Border(bottom: BorderSide(color: Lumen.border, width: .8)),
+          border: Border(bottom: BorderSide(color: Color(0x66CBA96B), width: .8)),
         ),
         child: Center(
           child: ConstrainedBox(
@@ -44,7 +44,7 @@ class StoreTopBar extends StatelessWidget implements PreferredSizeWidget {
                       onTap: onHome,
                       child: const Padding(
                         padding: EdgeInsets.symmetric(vertical: 8),
-                        child: LumenWordmark(),
+                        child: LumenWordmark(color: Lumen.gold),
                       ),
                     ),
                   ),
@@ -53,7 +53,7 @@ class StoreTopBar extends StatelessWidget implements PreferredSizeWidget {
                   IconButton(
                     tooltip: 'Abrir menu',
                     onPressed: onMenu,
-                    icon: const Icon(Icons.menu, color: Lumen.ink),
+                    icon: const Icon(Icons.menu, color: Lumen.gold),
                   ),
                 ],
               ),
@@ -75,9 +75,10 @@ class _BagButton extends StatelessWidget {
     onPressed: onTap,
     icon: Badge(
       isLabelVisible: count > 0,
-      backgroundColor: Lumen.ink,
+      backgroundColor: Lumen.gold,
+      textColor: Lumen.night,
       label: Text('$count'),
-      child: const Icon(Icons.shopping_cart_outlined, color: Lumen.ink),
+      child: const Icon(Icons.shopping_cart_outlined, color: Lumen.gold),
     ),
   );
 }
@@ -172,11 +173,11 @@ class StoreBottomNav extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(4),
             decoration: BoxDecoration(
-              color: const Color(0xF2FFFFFF),
+              color: const Color(0xF515120E),
               borderRadius: Lumen.radius,
-              border: Border.all(color: Lumen.border, width: .8),
+              border: Border.all(color: const Color(0x66CBA96B), width: .8),
               boxShadow: const [
-                BoxShadow(color: Color(0x14000000), blurRadius: 16, offset: Offset(0, 4)),
+                BoxShadow(color: Color(0x33000000), blurRadius: 16, offset: Offset(0, 4)),
               ],
             ),
             child: Row(
@@ -223,12 +224,13 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = selected ? Colors.white : Lumen.muted;
+    // Barra escura: aba ativa em dourado com ícone preto; as outras em creme.
+    final color = selected ? Lumen.night : const Color(0xFFD9CFBE);
     return Semantics(
       selected: selected,
       button: true,
       child: Material(
-        color: selected ? Lumen.ink : Colors.transparent,
+        color: selected ? Lumen.gold : Colors.transparent,
         borderRadius: BorderRadius.circular(6),
         child: InkWell(
           borderRadius: BorderRadius.circular(6),
@@ -241,7 +243,8 @@ class _NavItem extends StatelessWidget {
               children: [
                 Badge(
                   isLabelVisible: badge > 0,
-                  backgroundColor: Lumen.gold,
+                  backgroundColor: selected ? Lumen.night : Lumen.gold,
+                  textColor: selected ? Lumen.goldLight : Lumen.night,
                   label: Text('$badge'),
                   child: Icon(icon, size: 20, color: color),
                 ),
@@ -396,7 +399,7 @@ class _FooterColumn extends StatelessWidget {
       Text(
         title,
         style: const TextStyle(
-          color: Colors.white,
+          color: Lumen.gold,
           fontSize: 14,
           fontWeight: FontWeight.w600,
         ),

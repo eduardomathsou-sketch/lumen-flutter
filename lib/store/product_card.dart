@@ -75,7 +75,7 @@ class ShopProductCard extends StatelessWidget {
                     tooltip: favorite ? 'Remover favorito' : 'Favoritar produto',
                     onPressed: favoriteBusy ? null : onFavorite,
                     style: IconButton.styleFrom(
-                      backgroundColor: const Color(0xF2FFFFFF),
+                      backgroundColor: const Color(0xF2F6F1E8),
                     ),
                     icon: Icon(
                       favorite ? Icons.favorite : Icons.favorite_border,
@@ -101,8 +101,8 @@ class ShopProductCard extends StatelessWidget {
                     tooltip: 'Ver detalhes',
                     onPressed: onOpen,
                     style: IconButton.styleFrom(
-                      backgroundColor: Lumen.ink,
-                      foregroundColor: Colors.white,
+                      backgroundColor: Lumen.night,
+                      foregroundColor: Lumen.goldLight,
                     ),
                     icon: const Icon(Icons.visibility_outlined, size: 20),
                   ),
@@ -208,8 +208,8 @@ class ShopProductCard extends StatelessWidget {
                             onPressed: available ? onAdd : null,
                             style: IconButton.styleFrom(
                               backgroundColor: Lumen.ink,
-                              foregroundColor: Colors.white,
-                              disabledBackgroundColor: const Color(0xFFE5E7EB),
+                              foregroundColor: Lumen.goldLight,
+                              disabledBackgroundColor: const Color(0xFFDCD3C4),
                               fixedSize: const Size(48, 48),
                               shape: RoundedRectangleBorder(
                                 borderRadius: Lumen.radius,
@@ -269,8 +269,9 @@ class ShopPill extends StatelessWidget {
     super.key,
     required this.text,
     this.icon,
-    this.background = const Color(0xF2FFFFFF),
-    this.foreground = Lumen.ink,
+    // Selo padrão: preto com letra dourada (contraste alto sobre a foto clara).
+    this.background = const Color(0xF015120E),
+    this.foreground = Lumen.goldLight,
     this.size = 11,
     this.caps = true,
   });

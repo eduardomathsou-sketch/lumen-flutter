@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 
-/// Paleta e tipografia da loja: fundo claro, preto profundo, dourado nos detalhes,
+/// Paleta e tipografia da loja: fundo areia (sem branco puro, que cansa a vista),
+/// cartões marfim, preto quente com dourado no topo, na barra e nos botões,
 /// Montserrat no texto e Bodoni Moda nos títulos e preços.
 class Lumen {
-  static const background = Color(0xFFF5F5F5);
-  static const surface = Color(0xFFFFFFFF);
+  static const background = Color(0xFFE9E2D6);
+  static const surface = Color(0xFFF6F1E8);
   static const ink = Color(0xFF111111);
-  static const text = Color(0xFF444444);
-  static const muted = Color(0xFF6B7280);
-  static const faint = Color(0xFF9CA3AF);
-  static const border = Color(0x1A111111);
+  // Preto quente das barras (topo, barra de baixo, rodapé e selos).
+  static const night = Color(0xFF15120E);
+  static const text = Color(0xFF3B352E);
+  // Contraste ≥ 4,5:1 sobre o fundo areia (texto pequeno legível).
+  static const muted = Color(0xFF625A4F);
+  static const faint = Color(0xFF978C7D);
+  static const border = Color(0x47A6884F);
   static const gold = Color(0xFFCBA96B);
-  static const goldDeep = Color(0xFF8C6D3F);
-  static const sale = Color(0xFFEF4444);
-  static const footer = Color(0xFF111111);
+  static const goldLight = Color(0xFFE6CC95);
+  static const goldDeep = Color(0xFF7A5C2E);
+  static const sale = Color(0xFFD93A3A);
+  static const footer = night;
 
   static const sans = 'Montserrat';
   static const display = 'Bodoni';
@@ -28,7 +33,7 @@ class Lumen {
   /// Rótulo de seção: pequeno, em caixa alta.
   static const label = TextStyle(
     fontFamily: sans,
-    color: text,
+    color: goldDeep,
     fontSize: 12,
     fontWeight: FontWeight.w600,
     letterSpacing: 1.4,
@@ -56,7 +61,7 @@ ThemeData lumenTheme() {
     onPrimaryContainer: Lumen.ink,
     secondaryContainer: const Color(0xFFF3EADB),
     onSecondaryContainer: Lumen.ink,
-    onPrimary: Colors.white,
+    onPrimary: Lumen.goldLight,
     secondary: Lumen.gold,
     surface: Lumen.surface,
     onSurface: Lumen.ink,
@@ -87,8 +92,8 @@ ThemeData lumenTheme() {
       ),
     ),
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xF2FFFFFF),
-      foregroundColor: Lumen.ink,
+      backgroundColor: Lumen.night,
+      foregroundColor: Lumen.goldLight,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: .5,
@@ -97,7 +102,7 @@ ThemeData lumenTheme() {
         fontFamily: Lumen.sans,
         fontSize: 17,
         fontWeight: FontWeight.w700,
-        color: Lumen.ink,
+        color: Lumen.goldLight,
       ),
     ),
     cardTheme: CardThemeData(
@@ -112,8 +117,8 @@ ThemeData lumenTheme() {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: Lumen.ink,
-        foregroundColor: Colors.white,
-        disabledBackgroundColor: const Color(0xFFE5E7EB),
+        foregroundColor: Lumen.goldLight,
+        disabledBackgroundColor: const Color(0xFFDCD3C4),
         disabledForegroundColor: Lumen.faint,
         minimumSize: const Size(48, 48),
         shape: shape,
@@ -137,21 +142,21 @@ ThemeData lumenTheme() {
       selectedColor: Lumen.ink,
       side: const BorderSide(color: Lumen.border),
       shape: shape,
-      // Selecionado = fundo preto e texto branco; os demais, branco com texto preto.
+      // Selecionado = fundo preto e texto dourado; os demais, marfim com texto preto.
       labelStyle: TextStyle(
         fontFamily: Lumen.sans,
         fontWeight: FontWeight.w600,
         color: WidgetStateColor.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? Colors.white : Lumen.ink,
+          (states) => states.contains(WidgetState.selected) ? Lumen.goldLight : Lumen.ink,
         ),
       ),
-      checkmarkColor: Colors.white,
+      checkmarkColor: Lumen.goldLight,
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Lumen.surface,
-      border: OutlineInputBorder(borderRadius: Lumen.radius, borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
-      enabledBorder: OutlineInputBorder(borderRadius: Lumen.radius, borderSide: const BorderSide(color: Color(0xFFE5E7EB))),
+      border: OutlineInputBorder(borderRadius: Lumen.radius, borderSide: const BorderSide(color: Color(0xFFD8CCB8))),
+      enabledBorder: OutlineInputBorder(borderRadius: Lumen.radius, borderSide: const BorderSide(color: Color(0xFFD8CCB8))),
       focusedBorder: OutlineInputBorder(borderRadius: Lumen.radius, borderSide: const BorderSide(color: Lumen.ink, width: 1.2)),
     ),
     snackBarTheme: SnackBarThemeData(

@@ -27,7 +27,7 @@ class LumenColors {
   static const ink = Lumen.ink;
   static const paper = Lumen.background;
   static const gold = Lumen.gold;
-  static const goldLight = Lumen.gold;
+  static const goldLight = Lumen.goldLight;
   static const muted = Lumen.muted;
 }
 
@@ -163,7 +163,7 @@ class _SplashScreenState extends State<SplashScreen>
             gradient: RadialGradient(
               center: Alignment(-.1, -.35),
               radius: 1.15,
-              colors: [Colors.white, Lumen.background],
+              colors: [Lumen.surface, Lumen.background],
             ),
           ),
           child: Center(

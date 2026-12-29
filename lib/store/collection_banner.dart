@@ -105,7 +105,7 @@ class _HeroCarouselState extends State<HeroCarousel> {
                           width: i == _page ? 28 : 8,
                           height: 8,
                           decoration: BoxDecoration(
-                            color: i == _page ? Lumen.ink : const Color(0x66FFFFFF),
+                            color: i == _page ? Lumen.gold : const Color(0x66FFFFFF),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: const Color(0x33111111)),
                           ),
@@ -223,7 +223,7 @@ class _Slide extends StatelessWidget {
                 child: Text(
                   band,
                   style: TextStyle(
-                    color: dark ? Lumen.ink : Colors.white,
+                    color: dark ? Lumen.ink : Lumen.goldLight,
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.6,
@@ -233,8 +233,8 @@ class _Slide extends StatelessWidget {
               const SizedBox(height: 22),
               FilledButton(
                 style: FilledButton.styleFrom(
-                  backgroundColor: dark ? Colors.white : Lumen.ink,
-                  foregroundColor: dark ? Lumen.ink : Colors.white,
+                  backgroundColor: dark ? Lumen.gold : Lumen.ink,
+                  foregroundColor: dark ? Lumen.night : Lumen.goldLight,
                   padding: const EdgeInsets.symmetric(horizontal: 22),
                 ),
                 onPressed: onAction,
