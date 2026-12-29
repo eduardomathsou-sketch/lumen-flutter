@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 
 import '../lumen_theme.dart';
 
-/// Banner principal da home: três chamadas que a cliente passa de lado,
+/// Banner principal da home: quatro chamadas que a cliente passa de lado,
 /// com indicadores clicáveis. Sem troca automática (não distrai quem está lendo).
 class HeroCarousel extends StatefulWidget {
-  const HeroCarousel({super.key, required this.onShop});
+  const HeroCarousel({super.key, required this.onShop, this.onCategory});
   final VoidCallback onShop;
+
+  /// Abre a Loja filtrada por categoria (ex.: a coleção masculina).
+  final ValueChanged<String>? onCategory;
 
   @override
   State<HeroCarousel> createState() => _HeroCarouselState();
@@ -41,6 +44,18 @@ class _HeroCarouselState extends State<HeroCarousel> {
           band: 'PEÇAS ESCOLHIDAS PARA ILUMINAR O SEU DIA',
           action: 'VER A COLEÇÃO',
           onAction: widget.onShop,
+        ),
+        _Slide(
+          wide: wide,
+          background: const Color(0xFF2B2620),
+          dark: true,
+          label: 'Lançamento',
+          title: 'Coleção\nmasculina.',
+          band: 'CAMISAS, CAMISETAS E BERMUDAS',
+          action: 'VER MASCULINO',
+          onAction: () => widget.onCategory == null
+              ? widget.onShop()
+              : widget.onCategory!('masculin'),
         ),
         _Slide(
           wide: wide,
@@ -90,7 +105,7 @@ class _HeroCarouselState extends State<HeroCarousel> {
                           width: i == _page ? 28 : 8,
                           height: 8,
                           decoration: BoxDecoration(
-                            color: i == _page ? Lumen.ink : const Color(0x66FFFFFF),
+                            color: i == _page ? Lumen.gold : const Color(0x66FFFFFF),
                             borderRadius: BorderRadius.circular(8),
                             border: Border.all(color: const Color(0x33111111)),
                           ),
@@ -116,7 +131,7 @@ class _Slide extends StatelessWidget {
     required this.action,
     required this.onAction,
     this.image,
-    this.background = const Color(0xFFF3EEE7),
+    this.background = const Color(0xFFE6DDCF),
     this.dark = false,
   });
   final bool wide, dark;
@@ -169,7 +184,7 @@ class _Slide extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x00F5F1EA), Color(0xB3F5F1EA), Color(0xF7F5F1EA)],
+                colors: [Color(0x00E6DDCF), Color(0xB3E6DDCF), Color(0xF7E6DDCF)],
                 stops: [.25, .55, .8],
               ),
             ),
@@ -208,7 +223,7 @@ class _Slide extends StatelessWidget {
                 child: Text(
                   band,
                   style: TextStyle(
-                    color: dark ? Lumen.ink : Colors.white,
+                    color: dark ? Lumen.ink : Lumen.goldLight,
                     fontSize: 10,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 1.6,
@@ -218,8 +233,8 @@ class _Slide extends StatelessWidget {
               const SizedBox(height: 22),
               FilledButton(
                 style: FilledButton.styleFrom(
-                  backgroundColor: dark ? Colors.white : Lumen.ink,
-                  foregroundColor: dark ? Lumen.ink : Colors.white,
+                  backgroundColor: dark ? Lumen.gold : Lumen.ink,
+                  foregroundColor: dark ? Lumen.night : Lumen.goldLight,
                   padding: const EdgeInsets.symmetric(horizontal: 22),
                 ),
                 onPressed: onAction,

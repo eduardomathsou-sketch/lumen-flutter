@@ -118,7 +118,11 @@ class CatalogPage extends StatefulWidget {
     required this.onAdd,
     this.onBuyNow,
     this.searchRequest = 0,
+    this.initialCategory,
   });
+
+  /// Parte do nome da categoria para abrir já filtrada (ex.: "masculin").
+  final String? initialCategory;
   final ProductsRepository repository;
   final AccountController account;
   final ValueChanged<StoreProduct> onOpen, onAdd;
@@ -142,9 +146,12 @@ class _CatalogPageState extends State<CatalogPage> {
   bool _busy = false, _more = false;
   String? _error;
   int _generation = 0;
+  String? _pendingCategory;
+
   @override
   void initState() {
     super.initState();
+    _pendingCategory = widget.initialCategory?.toLowerCase();
     _load();
     if (widget.searchRequest > 0) _focusSearch();
   }
@@ -189,6 +196,16 @@ class _CatalogPageState extends State<CatalogPage> {
     });
     try {
       final categories = await widget.repository.categories();
+      final wanted = _pendingCategory;
+      if (wanted != null) {
+        _pendingCategory = null;
+        for (final category in categories) {
+          if (category.name.toLowerCase().contains(wanted)) {
+            _category = category.id;
+            break;
+          }
+        }
+      }
       final products = await widget.repository.listProducts(
         search: _search.text.trim(),
         categoryId: _category,

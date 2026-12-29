@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'checkout/commerce_api.dart';
 import 'checkout/checkout_pages.dart';
@@ -12,6 +13,7 @@ import 'store/store_pages.dart';
 import 'store/store_layout.dart';
 import 'store/collection_banner.dart';
 import 'store/store_chrome.dart';
+import 'store/external_link.dart';
 import 'account/account_controller.dart';
 import 'account/account_pages.dart';
 import 'account/legal_pages.dart';
@@ -25,7 +27,7 @@ class LumenColors {
   static const ink = Lumen.ink;
   static const paper = Lumen.background;
   static const gold = Lumen.gold;
-  static const goldLight = Lumen.gold;
+  static const goldLight = Lumen.goldLight;
   static const muted = Lumen.muted;
 }
 
@@ -161,7 +163,7 @@ class _SplashScreenState extends State<SplashScreen>
             gradient: RadialGradient(
               center: Alignment(-.1, -.35),
               radius: 1.15,
-              colors: [Colors.white, Lumen.background],
+              colors: [Lumen.surface, Lumen.background],
             ),
           ),
           child: Center(
@@ -252,6 +254,10 @@ class _LumenHomeState extends State<LumenHome> {
   // 0 início, 1 loja, 2 favoritos, 3 conta.
   int _selectedNav = 0;
   int _searchRequest = 0;
+
+  /// Categoria pedida por um atalho (banner ou "Feminino"/"Masculino").
+  String? _catalogCategory;
+  int _catalogRequest = 0;
   final _scaffold = GlobalKey<ScaffoldState>();
   late Future<List<StoreProduct>> _productsFuture;
 
@@ -387,9 +393,33 @@ class _LumenHomeState extends State<LumenHome> {
   }
 
   void _go(int page, {bool search = false}) => setState(() {
+    if (page == 1 && _catalogCategory != null) {
+      _catalogCategory = null;
+      _catalogRequest++;
+    }
     _selectedNav = page;
     if (search) _searchRequest++;
   });
+
+  /// Abre a Loja já filtrada (ex.: "masculin" acha "Masculino").
+  void _shopCategory(String category) => setState(() {
+    _catalogCategory = category;
+    _catalogRequest++;
+    _selectedNav = 1;
+  });
+
+  Future<void> _openInstagram() async {
+    if (await openExternal(instagramUrl) || !mounted) return;
+    await Clipboard.setData(const ClipboardData(text: instagramUrl));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text('Link do Instagram copiado: $instagramHandle'),
+        ),
+      );
+  }
 
   /// Destinos do menu e do rodapé.
   void _navigate(String target) {
@@ -404,6 +434,8 @@ class _LumenHomeState extends State<LumenHome> {
         _go(3);
       case 'orders':
         _openOrders();
+      case 'instagram':
+        _openInstagram();
       default:
         _openLegal(target);
     }
@@ -477,6 +509,8 @@ class _LumenHomeState extends State<LumenHome> {
         maxWidth: _selectedNav == 3 ? 640 : 1280,
         child: _selectedNav == 1
             ? CatalogPage(
+                key: ValueKey('catalog-$_catalogRequest'),
+                initialCategory: _catalogCategory,
                 repository: widget.productsRepository,
                 account: _account,
                 onOpen: _openProduct,
@@ -501,12 +535,21 @@ class _LumenHomeState extends State<LumenHome> {
             : CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
-                    child: HeroCarousel(onShop: () => _go(1)),
+                    child: HeroCarousel(
+                      onShop: () => _go(1),
+                      onCategory: _shopCategory,
+                    ),
                   ),
                   const SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.fromLTRB(22, 22, 22, 0),
                       child: TrustStrip(),
+                    ),
+                  ),
+                  SliverToBoxAdapter(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(22, 22, 22, 0),
+                      child: CategoryTiles(onCategory: _shopCategory),
                     ),
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 40)),
@@ -863,21 +906,22 @@ class LumenWordmark extends StatelessWidget {
       Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(width: 16, height: .8, color: color.withValues(alpha: .5)),
+          Container(width: 10, height: .8, color: color.withValues(alpha: .5)),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 5),
             child: Text(
-              'STORE',
+              // Mesma assinatura do logo da loja.
+              'VISTA SUA ESSÊNCIA',
               textScaler: TextScaler.noScaling,
               style: TextStyle(
                 color: color,
-                fontSize: 8,
+                fontSize: 6.5,
                 fontWeight: FontWeight.w600,
-                letterSpacing: 3,
+                letterSpacing: 1.8,
               ),
             ),
           ),
-          Container(width: 16, height: .8, color: color.withValues(alpha: .5)),
+          Container(width: 10, height: .8, color: color.withValues(alpha: .5)),
         ],
       ),
     ],
