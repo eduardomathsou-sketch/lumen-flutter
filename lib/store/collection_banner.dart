@@ -131,7 +131,7 @@ class _Slide extends StatelessWidget {
     required this.action,
     required this.onAction,
     this.image,
-    this.background = const Color(0xFFF3EEE7),
+    this.background = const Color(0xFFE6DDCF),
     this.dark = false,
   });
   final bool wide, dark;
@@ -184,7 +184,7 @@ class _Slide extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x00F5F1EA), Color(0xB3F5F1EA), Color(0xF7F5F1EA)],
+                colors: [Color(0x00E6DDCF), Color(0xB3E6DDCF), Color(0xF7E6DDCF)],
                 stops: [.25, .55, .8],
               ),
             ),

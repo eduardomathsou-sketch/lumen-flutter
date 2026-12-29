@@ -449,7 +449,7 @@ class CategoryTiles extends StatelessWidget {
         _CategoryTile(
           title: 'Feminino',
           subtitle: 'Blusas, corsets, vestidos e mais',
-          background: const Color(0xFFF3EEE7),
+          background: const Color(0xFFF1EADF),
           foreground: Lumen.ink,
           onTap: () => onCategory('femin'),
         ),
